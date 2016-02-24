@@ -124,5 +124,5 @@ Be careful with trying to launch all 3 from one launch file, in the past I have
 experienced TF errors in MoveIt! if Gazebo was not fully loaded before MoveIt! was.
 
 [SetupJacoMoveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Setup-Jaco-with-MoveIt
-[jaco_on_table_moveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_on_table_moveit
-[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_on_table
+[jaco_on_table_moveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table_moveit
+[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table

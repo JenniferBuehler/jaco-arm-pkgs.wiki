@@ -21,12 +21,20 @@ The following catkin packages are required:
 - [roslint](http://wiki.ros.org/roslint) (only while the packages are still in beta)
 - This repository itself: [jaco-arm-pkgs](https://github.com/JenniferBuehler/jaco-arm-pkgs)
 
-**TODO** for common_sensors_description:
+**TODO** do we need this?
 
 - [control_msgs](http://wiki.ros.org/control_msgs) [for jaco_arm/jaco_gazebo]
+
+**TODO** for common_sensors_description:
+
+You *can*, but do not have to, install the common_sensors package. This is needed
+if you load up the Jaco (model on the table) with sensors in the tutorials.
+
 - [shape_tools](http://wiki.ros.org/shape_tools)
 - [laser_filters](http://wiki.ros.org/laser_filters) [only for sensors_description needed by jaco_arm]
 - [openni_launch](http://wiki.ros.org/openni_launch) [only for sensors_description needed by jaco_arm]
+- [common_sensors](https://github.com/JenniferBuehler/common-sensors)
+
 
 **Install mandatory dependencies**
 
@@ -41,17 +49,20 @@ sudo apt-get install \
     ros-<distro>-roslint
 ```
     
-**TODO** for common_sensors_description:
+**TODO** do we need this?
+
+ros-<distro>-control-msgs \
+   
+And if you decide to install the common_sensors package: 
 
 ```
 sudo apt-get install \
     ros-<distro>-shape-tools \
-    ros-<distro>-control-msgs \
     ros-<distro>-laser-filters \
     ros-<distro>-openni-launch
 ```
 
-**Install jaco-arm-pkgs**
+**Install jaco-arm-pkgs (and common-sensors)**
 
 Add the git repository to your catkin workspace:
 
@@ -59,6 +70,10 @@ Add the git repository to your catkin workspace:
 cd <your-catkin-ws>/src
 git clone https://github.com/JenniferBuehler/jaco-arm-pkgs.git
 ```
+
+And if you also want to install the common_sensors package, additionally:
+``git clone https://github.com/JenniferBuehler/common-sensors.git``
+
 
 *Hint*: Alternatively to cloning the repositry directly into the catkin source folder, you
 may also clone the repositories elsewhere and then create a softlink to the main folders

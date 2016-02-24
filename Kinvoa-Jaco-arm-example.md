@@ -65,6 +65,6 @@ can be found for the Kinova Jaco hand in the directory [jaco\_graspit\_sample](h
 [jaco_description]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_description
 [jaco_arm]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm
 [jaco_moveit_tutorial]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Testing-Jaco-with-MoveIt
-[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_on_table
+[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
 [jaco_moveit_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Setup-Jaco-with-MoveIt
 [IanCraigBitbucket]: https://bitbucket.org/ian-craig/jaco
