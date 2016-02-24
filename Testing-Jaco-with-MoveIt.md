@@ -1,0 +1,128 @@
+The package [jaco_on_table_moveit][jaco_on_table_moveit] provides
+an example set-up for using the Jaco arm on the table ([jaco_on_table][jaco_on_table]) with MoveIt!.
+
+If you would like to set up your own Robot with the Jaco hand, please follow
+the [instructions on this wiki page][SetupJacoMoveit].
+
+### 1. Generate the URDF
+
+The example package *jaco_on_table* comes with the robots xacro file, *not* with the URDF.
+This is to ensure no old versions of the URDF are shipped. So you will need to transform
+the most recent version of of the xacro file to URDF, because MoveIt! does not read XACRO
+files and requires the URDF instead.
+
+```
+roscd jaco_on_table
+./transformURDF.sh
+```
+
+### 2. Test the demo
+
+You may run the MoveIt! demo with RViz to see if everything works.
+
+``roslaunch jaco_on_table_moveit demo.launch``
+
+this will launch MoveIt! and RViz. You may set the end effector target pose
+with the visual marker and use the MoveIt! control panel in RViz to plan the joint trajectory.
+
+If all worked fine, exit the demo.
+
+[[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/MoveItJaco.png|RViz]]
+
+### 3. Test the MoveIt! launch files for Jaco on table
+
+The launch file *jaco_on_table_moveit/launch/demo.launch* is only an example.
+Separate launch files are provided in package *jaco_on_table_moveit* to launch
+the full support.
+
+First, test the MoveIt! planner stand-alone (without RViz, Gazebo etc).
+For it to run stand-alone, you have to set the *load_robot* argument to true, because
+this loads a *robot_description* on the parameter server.
+
+``roslaunch jaco_on_table_moveit jaco_on_table_moveit.launch load_robot:=true``
+
+No error messages should be printed, and you should see the message
+
+*"All is well! Everyone is happy! You can start planning now"* 
+
+Shut down the MoveIt! node again with Ctrl+C.
+
+### 4. Test MoveIt! with Gazebo and RViz
+
+If everything worked fine so far, you can now try to plan a path using
+the RViz MoveIt! control panel and let the robot in Gazebo execute it.
+
+**Step 1: Launch Gazebo**
+
+``roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch``
+
+[[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/JacoGazeboHome.png|Gazebo]]
+
+
+**Step 2: Launch MoveIt!**
+
+In a new terminal:
+
+``roslaunch jaco_on_table_moveit jaco_on_table_moveit.launch``
+
+Note that the argument *load_robot* is not included this time, as it
+defaults to false. Gazebo has already loaded the *robot_description*.
+
+Again, no errors should be printed.
+
+**Step 3: Launch RViz**
+
+In a new terminal:
+
+``roslaunch jaco_on_table_moveit jaco_on_table_rviz.launch``
+
+The robot in RViz should have the same state as it currently is in Gazebo!
+
+[[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/MoveItJaco.png|RViz]]
+
+If the robot does *not* have the same state as in Gazebo, check for possible
+error messages on the terminals. Are the /tf transforms correct?
+
+Now you can drag the visual marker of the Hand anywhere, and click "Plan & Execute"
+in the MoveIt! control panel. The robot in Gazebo should be executing the path,
+**and** the current robot state in RViz should be updated.
+
+If you get no problems with executing a few random trajectories, you are good
+to go using the Jaco on the table and MoveIt!.
+
+
+### Notes and troubleshooting 
+
+Sometimes the trajectory may not finish executing, and an error
+message is printed on the MoveIt! terminal that the action hash timed out.
+
+This is because velocity limiations beyond what is specified in the URDF are
+applied to trajectory execution. This is a feature to ensure safe use with the
+real Jaco hand, and the same trajectory execution is applied in Gazebo.    
+This slows down the execution compared to the pre-computed duration by MoveIt!.
+Also, the fine-grained trajectory control can cause the execution
+to be a bit slower than expected.     
+You can change the default timeout factor in 
+
+``rosed jaco_on_table_moveit trajectory_execution.launch.xml``
+
+with the field *allowed_goal_duration_margin*.
+
+Also, if you would like to adjust the maximum velocities applied to trajectory
+execution:
+
+``rosed jaco_gazebo JointTrajectoryParams.yaml``
+
+
+*Hint*
+
+There is a convenience file which launches Step 2 and 3 together:
+
+``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
+
+Be careful with trying to launch all 3 from one launch file, in the past I have
+experienced TF errors in MoveIt! if Gazebo was not fully loaded before MoveIt! was.
+
+[SetupJacoMoveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Setup-Jaco-with-MoveIt
+[jaco_on_table_moveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_on_table_moveit
+[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_on_table
