@@ -19,27 +19,13 @@ If all worked fine, exit the demo.
 
 [[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/MoveItJaco.png|RViz]]
 
-### 2. Test the MoveIt! launch files for Jaco on table
+### 2. Test MoveIt! with Gazebo and RViz
 
 The launch file *jaco_on_table_moveit/launch/demo.launch* is only an example.
 Separate launch files are provided in package *jaco_on_table_moveit* to launch
-the full support.
+the individual components (MoveIt, RViz) separately.
 
-First, test the MoveIt! planner stand-alone (without RViz, Gazebo etc).
-For it to run stand-alone, you have to set the *load_robot* argument to true, because
-this loads a *robot_description* on the parameter server.
-
-``roslaunch jaco_on_table_moveit jaco_on_table_moveit.launch load_robot:=true``
-
-No error messages should be printed, and you should see the message
-
-*"All is well! Everyone is happy! You can start planning now"* 
-
-Shut down the MoveIt! node again with Ctrl+C.
-
-### 3. Test MoveIt! with Gazebo and RViz
-
-If everything worked fine so far, you can now try to plan a path using
+You can now try to plan a path using
 the RViz MoveIt! control panel and let the robot in Gazebo execute it.
 
 **Step 1: Launch Gazebo**
@@ -55,10 +41,10 @@ In a new terminal:
 
 ``roslaunch jaco_on_table_moveit jaco_on_table_moveit.launch``
 
-Note that the argument *load_robot* is not included this time, as it
-defaults to false. Gazebo has already loaded the *robot_description*.
+No error messages should be printed, and you should see the message
 
-Again, no errors should be printed.
+*"All is well! Everyone is happy! You can start planning now"* 
+
 
 **Step 3: Launch RViz**
 
