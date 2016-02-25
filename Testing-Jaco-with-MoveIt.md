@@ -1,6 +1,8 @@
 The package [jaco_on_table_moveit][jaco_on_table_moveit] provides
 an example set-up for using the Jaco arm on the table ([jaco_on_table][jaco_on_table]) with MoveIt!.
 
+Note that you need to have the MoveIt! packages installed as described in the [installation instructions][Installation].
+
 If you would like to set up your own Robot with the Jaco hand, please follow
 the [instructions on this wiki page][SetupJacoMoveit].
 
@@ -126,3 +128,4 @@ experienced TF errors in MoveIt! if Gazebo was not fully loaded before MoveIt! w
 [SetupJacoMoveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Setup-Jaco-with-MoveIt
 [jaco_on_table_moveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table_moveit
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
+[Installation]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Installation

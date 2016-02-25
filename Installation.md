@@ -1,6 +1,6 @@
 The installation as follows was tested on Ubuntu 14.04 with ROS Indigo and Jade.
 
-### Step 1. Install required system packages
+### Step 1. Install required system packages (only required on ROS Jade at this point in time)
 
 Following system libraries are required if you would like to use the specified packages.
 
@@ -21,15 +21,8 @@ The following catkin packages are required:
 - [roslint](http://wiki.ros.org/roslint) (only while the packages are still in beta)
 - This repository itself: [jaco-arm-pkgs](https://github.com/JenniferBuehler/jaco-arm-pkgs)
 
-**TODO** do we need this?
-
-- [control_msgs](http://wiki.ros.org/control_msgs) [for jaco_arm/jaco_gazebo]
-
-**TODO** for common_sensors_description:
-
-You *can*, but do not have to, install the common_sensors package. 
-You will only need this if you would like to use the sensor in the tutorials.
-
+Additionally, you *can*, but do not have to, install the common_sensors package. 
+You will only need this if you would like to use the sensor in the tutorials, which is not the default setting.
 Follow instructions [in the README here][common_sensors] to install the packages.
 
 **Install dependencies**
@@ -42,12 +35,19 @@ sudo apt-get install \
     ros-<distro>-gazebo-ros-control \
     ros-<distro>-roslint
 ```
-
-**TODO** do we need this?
-
-ros-<distro>-control-msgs \
   
-Optionally, install MoveIt! for the tutorials:
+
+*Note* On ROS Jade, gazebo-ros-control is not available yet at this point in time,
+so will have to put it in your the catkin ws:
+```
+cd <catkin_ws>/src
+git clone https://github.com/ros-simulation/gazebo_ros_pkgs.git
+```
+
+**[optional] Install MoveIt! for the tutorials
+
+This is not required to compile the packages, but you will need it as 
+runtime dependency if you want to do [the MoveIt! tutorial][jaco_moveit_tutorial].
 
 ```
 sudo apt-get install \
@@ -56,8 +56,6 @@ sudo apt-get install \
     ros-<distro>-moveit-fake-controller-manager \
     ros-<distro>-moveit-simple-controller-manager \
 ```
- 
-**TODO:** On Jade, gazebo-ros-control is not available yet, so will have to put it in the catkin ws...
    
 **Install jaco-arm-pkgs**
 
@@ -83,7 +81,6 @@ cd ..
 catkin_make
 ```
 
-
 ### Step 3 [Optional]. Generate doxygen documentation
 
 You can generate doxygen documentation for the following packages:
@@ -105,6 +102,7 @@ the documentation will install into the CATKIN_PACKAGE_SHARE_DESTINATION/doc des
 [gazebo_ros_control]: http://wiki.ros.org/gazebo_ros_control
 [gazebo_ros]: http://wiki.ros.org/gazebo_ros
 [KinovaJaco]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Kinvoa-Jaco-arm-example
+[jaco_moveit_tutorial]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Testing-Jaco-with-MoveIt
 [jaco_joints]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_joints
 [jaco_gazebo]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_gazebo
 [kinova_ros]: https://github.com/Kinovarobotics/kinova-ros
