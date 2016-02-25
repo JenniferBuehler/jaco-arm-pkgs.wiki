@@ -2,7 +2,7 @@ You can use the [gazebo_ros_control][gazebo_ros_control] packages to add joint c
 which implement the [ros_control][ros_control] hardware interfaces.
 See also [this Gazebo tutorial][GazeboROSTutorial].
 Example launch and configuration files used in this wiki page are from the package [jaco_arm/jaco_gazebo][jaco_gazebo]
-and [jaco_arm/jaco_on_table][jaco_on_table].
+and [jaco_tutorial/jaco_on_table][jaco_on_table].
 
 There are some limitations with using the [gazebo_ros_control][gazebo_ros_control]
 package. It works fine with position controllers, but if you would like to send velocity commands
@@ -183,7 +183,7 @@ to load the Gazebo plugin for the Jaco robot on the table.
 [GazeboROSTutorial]: http://gazebosim.org/tutorials?tut=ros_control.
 [KinovaJaco]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Kinvoa-Jaco-arm-example
 [jaco_joints]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_joints
-[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_on_table
+[jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
 [VelocityPositionControllers]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Controlling-joints-with-velocity-commands
 [GazeboRosControlPlugin]: http://docs.ros.org/hydro/api/gazebo_ros_control/html/classgazebo__ros__control_1_1GazeboRosControlPlugin.html
 [JacoControlLocalImpl]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Gazebo-plugins-for-controlling-the-joints

@@ -6,19 +6,7 @@ Note that you need to have the MoveIt! packages installed as described in the [i
 If you would like to set up your own Robot with the Jaco hand, please follow
 the [instructions on this wiki page][SetupJacoMoveit].
 
-### 1. Generate the URDF
-
-The example package *jaco_on_table* comes with the robots xacro file, *not* with the URDF.
-This is to ensure no old versions of the URDF are shipped. So you will need to transform
-the most recent version of of the xacro file to URDF, because MoveIt! does not read XACRO
-files and requires the URDF instead.
-
-```
-roscd jaco_on_table
-./transformURDF.sh
-```
-
-### 2. Test the demo
+### 1. Test the demo
 
 You may run the MoveIt! demo with RViz to see if everything works.
 
@@ -31,7 +19,7 @@ If all worked fine, exit the demo.
 
 [[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/MoveItJaco.png|RViz]]
 
-### 3. Test the MoveIt! launch files for Jaco on table
+### 2. Test the MoveIt! launch files for Jaco on table
 
 The launch file *jaco_on_table_moveit/launch/demo.launch* is only an example.
 Separate launch files are provided in package *jaco_on_table_moveit* to launch
@@ -49,7 +37,7 @@ No error messages should be printed, and you should see the message
 
 Shut down the MoveIt! node again with Ctrl+C.
 
-### 4. Test MoveIt! with Gazebo and RViz
+### 3. Test MoveIt! with Gazebo and RViz
 
 If everything worked fine so far, you can now try to plan a path using
 the RViz MoveIt! control panel and let the robot in Gazebo execute it.
