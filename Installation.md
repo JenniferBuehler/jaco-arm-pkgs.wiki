@@ -17,7 +17,7 @@ The following catkin packages are required:
 - Standard ROS packages incl. xacro and urdf
 - [gazebo_ros][gazebo_ros]
 - [gazebo_ros_control][gazebo_ros_control]
-- [MoveIt!](http://moveit.ros.org/)
+- [optional: MoveIt!](http://moveit.ros.org/): You will need MoveIt! only for the tutorials, it is not required to compile the packages.
 - [roslint](http://wiki.ros.org/roslint) (only while the packages are still in beta)
 - This repository itself: [jaco-arm-pkgs](https://github.com/JenniferBuehler/jaco-arm-pkgs)
 
@@ -27,18 +27,27 @@ The following catkin packages are required:
 
 **TODO** for common_sensors_description:
 
-You *can*, but do not have to, install the common_sensors package. This is needed
-if you load up the Jaco (model on the table) with sensors in the tutorials.
+You *can*, but do not have to, install the common_sensors package. 
+You will only need this if you would like to use the sensor in the tutorials.
 
-- [shape_tools](http://wiki.ros.org/shape_tools)
-- [laser_filters](http://wiki.ros.org/laser_filters) [only for sensors_description needed by jaco_arm]
-- [openni_launch](http://wiki.ros.org/openni_launch) [only for sensors_description needed by jaco_arm]
-- [common_sensors](https://github.com/JenniferBuehler/common-sensors)
+Follow instructions [in the README here][common_sensors] to install the packages.
 
-
-**Install mandatory dependencies**
+**Install dependencies**
 
 On Ubuntu/debian, you may install the ROS packages using the package manager
+
+```
+sudo apt-get install \
+    ros-<distro>-gazebo-ros \
+    ros-<distro>-gazebo-ros-control \
+    ros-<distro>-roslint
+```
+
+**TODO** do we need this?
+
+ros-<distro>-control-msgs \
+  
+Optionally, install MoveIt! for the tutorials:
 
 ```
 sudo apt-get install \
@@ -46,23 +55,11 @@ sudo apt-get install \
     ros-<distro>-moveit-planners-ompl \
     ros-<distro>-moveit-fake-controller-manager \
     ros-<distro>-moveit-simple-controller-manager \
-    ros-<distro>-roslint
 ```
-    
-**TODO** do we need this?
-
-ros-<distro>-control-msgs \
+ 
+**TODO:** On Jade, gazebo-ros-control is not available yet, so will have to put it in the catkin ws...
    
-And if you decide to install the common_sensors package: 
-
-```
-sudo apt-get install \
-    ros-<distro>-shape-tools \
-    ros-<distro>-laser-filters \
-    ros-<distro>-openni-launch
-```
-
-**Install jaco-arm-pkgs (and common-sensors)**
+**Install jaco-arm-pkgs**
 
 Add the git repository to your catkin workspace:
 
@@ -70,10 +67,6 @@ Add the git repository to your catkin workspace:
 cd <your-catkin-ws>/src
 git clone https://github.com/JenniferBuehler/jaco-arm-pkgs.git
 ```
-
-And if you also want to install the common_sensors package, additionally:
-``git clone https://github.com/JenniferBuehler/common-sensors.git``
-
 
 *Hint*: Alternatively to cloning the repositry directly into the catkin source folder, you
 may also clone the repositories elsewhere and then create a softlink to the main folders
@@ -115,3 +108,4 @@ the documentation will install into the CATKIN_PACKAGE_SHARE_DESTINATION/doc des
 [jaco_joints]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_joints
 [jaco_gazebo]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_gazebo
 [kinova_ros]: https://github.com/Kinovarobotics/kinova-ros
+[common_sensors]: https://github.com/JenniferBuehler/common-sensors
