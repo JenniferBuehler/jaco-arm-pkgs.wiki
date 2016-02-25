@@ -307,19 +307,19 @@ files from there and use them as templates.
 
 You may choose to use two available controllers:
 
-1. The official MoveItSimpleControllerManager (moveit_plugins/moveit_simple_controller_manager)
-2. A local implementation in package *moveit_controller_multidof* which also supports the
-   virtual joint and therefore mobile robots. The virtual joint movement will be sent on as a path
-   to be navigated by the robot.         
-    **TODO: Navigation needs testing again!!** 
+1. The official MoveItSimpleControllerManager [moveit_plugins/moveit_simple_controller_manager](http://wiki.ros.org/moveit_simple_controller_manager) *(default option)*
+2. The package [moveit_controller_multidof][moveit_controller_multidof] which you need to install
+    separately also supports the virtual joint and therefore mobile robots. The virtual joint movement will be sent on as a path
+    to be navigated by the robot.         
 
 For both options, you will need to configure *.yaml* files with parameters for the
 controllers. They can be found in the *jaco_moveit/config*. The .yaml files are 
 loaded from within the launch files you will add in Step 2.
 
-TODO Confirm again: do we only need this for RViz stuff?
- - re-start roscore
- - use load_fake_execution:=true and see if other stuff still works.
+Switch between both options by uncommenting/commenting the line in this file:
+
+``rosed jaco_on_table_moveit JacoOnTable_moveit_controller_manager.launch.xml``
+
 
 #### 6.1. Edit your *package.xml*
 
@@ -416,3 +416,4 @@ sensors and collistion objects with Moveit!.
 [moveit_setup_assistant]: https://github.com/ros-planning/moveit_setup_assistant.git
 [jaco_moveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_moveit
 [jaco_description_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/The-Jaco-URDF-model
+[moveit_controller_multidof]: https://github.com/JenniferBuehler/moveit-pkgs/tree/master/moveit_controller_multidof

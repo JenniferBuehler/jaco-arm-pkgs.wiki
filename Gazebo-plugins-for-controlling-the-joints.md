@@ -54,7 +54,7 @@ In this launch file you can also change the configuration YAML file to be loaded
 ``rosed jaco_on_table jaco_on_table_gazebo_controlled.launch``
 
 
-### Executing a joint trajectory
+### Joint trajectory execution
 
 The package [jaco_gazebo][jaco_gazebo] along with [jaco_joints][jaco_joints]
 offers a ROS action server which provides joint trajectory execution of
@@ -83,7 +83,7 @@ add the plugin *jaco_gazebo_joint_trajectory_server*:
 ```
 
 Please refer to the [tutorial for Jaco in Gazebo][jaco_gazebo_tutorial] for more details.
-The example set-up in this tutorial already load the required Gazebo plugins.
+The example set-up in **this tutorial already loads the required Gazebo plugins**.
 
 **Adjusting trajectory execution parameters**
 

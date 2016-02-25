@@ -26,8 +26,7 @@ Ensure that the following gazebo plugin is loaded with the model in the URDF:
     </gazebo>
 ```
 
-The example set-up with jaco on the table used in the following already includes this.
-
+**The example set-up with jaco on the table used in the following already includes this.**
 
 
 ### Install dependencies
@@ -35,21 +34,22 @@ The example set-up with jaco on the table used in the following already includes
 You will need to install the [ros_control][ros_control] packages.
 For example on Jade:
 
-``sudo apt-get install ros-jade-ros-control ros-jade-ros-controllers``
+``sudo apt-get install ros-<distro>-ros-control ros-<distro>-ros-controllers``
 
 Also, you have to have the package [gazebo_ros_control][gazebo_ros_control].
-The library *libgazebo_ros_control.so* may actually not be included in the
-Ubuntu repository of [gazebo_ros][gazebo_ros]
-yet (it was not at the time of writing, January 2016).
-To fix this, you can load it into your catkin workdpace separately: 
 
+*Note for Jade*
+
+The library *libgazebo_ros_control.so* may actually not be included in the
+Ubuntu repository of [gazebo_ros][gazebo_ros] for Jade yet (it was not at the time of writing, January 2016).
+To fix this, you can load it into your catkin workdpace separately: 
 ```
 cd <your catkin_workspace>/src
 git clone https://github.com/ros-simulation/gazebo_ros_pkgs.git
 ```
-
 Then, you may delete all folders except *gazebo_ros_control* (or you may leave them there to overlay
 your ubuntu packages).
+
 
 ### Quick howto
 
