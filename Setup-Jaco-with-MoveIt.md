@@ -307,7 +307,7 @@ files from there and use them as templates.
 
 You may choose to use two available controllers:
 
-1. The official MoveItSimpleControllerManager [moveit_plugins/moveit_simple_controller_manager](http://wiki.ros.org/moveit_simple_controller_manager) *(default option)*
+1. The official MoveItSimpleControllerManager [moveit_plugins/moveit_simple_controller_manager](http://wiki.ros.org/moveit_simple_controller_manager)
 2. The package [moveit_controller_multidof][moveit_controller_multidof] which you need to install
     separately also supports the virtual joint and therefore mobile robots. The virtual joint movement will be sent on as a path
     to be navigated by the robot.         
@@ -316,17 +316,14 @@ For both options, you will need to configure *.yaml* files with parameters for t
 controllers. They can be found in the *jaco_moveit/config*. The .yaml files are 
 loaded from within the launch files you will add in Step 2.
 
-Switch between both options by uncommenting/commenting the line in this file:
-
-``rosed jaco_on_table_moveit JacoOnTable_moveit_controller_manager.launch.xml``
-
+Both options are described in the following.
 
 #### 6.1. Edit your *package.xml*
 
 Just for completeness, add to *package.xml*: 
 
-- *moveit_controller_multidof*
 - *jaco_moveit* 
+- optional: *moveit_controller_multidof* (only if you are using it)
 
 as a *run\_depend*.
 

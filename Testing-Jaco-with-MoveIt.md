@@ -66,6 +66,16 @@ in the MoveIt! control panel. The robot in Gazebo should be executing the path,
 If you get no problems with executing a few random trajectories, you are good
 to go using the Jaco on the table and MoveIt!.
 
+*Hint:*
+
+By default, the official MoveItSimpleControllerManager [moveit_plugins/moveit_simple_controller_manager](http://wiki.ros.org/moveit_simple_controller_manager)
+is used to control the execution from within RViz.
+You may also try the package [moveit_controller_multidof][moveit_controller_multidof] which you need to install
+separately: it supports the virtual joint and therefore mobile robots.
+The virtual joint movement will be sent on as a path to be navigated by the robot.           
+Switch between both options by uncommenting/commenting the line in this file:   
+``rosed jaco_on_table_moveit JacoOnTable_moveit_controller_manager.launch.xml``
+
 
 ### Notes and troubleshooting 
 
@@ -103,3 +113,4 @@ experienced TF errors in MoveIt! if Gazebo was not fully loaded before MoveIt! w
 [jaco_on_table_moveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table_moveit
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
 [Installation]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Installation
+[moveit_controller_multidof]: https://github.com/JenniferBuehler/moveit-pkgs/tree/master/moveit_controller_multidof
