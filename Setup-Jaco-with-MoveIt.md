@@ -322,10 +322,10 @@ Both options are described in the following.
 
 Just for completeness, add to *package.xml*: 
 
-- *jaco_moveit* 
-- optional: *moveit_controller_multidof* (only if you are using it)
-
-as a *run\_depend*.
+```xml
+<run_depend>jaco_moveit</run_depend>
+<run_depend>moveit_controller_multidof</run_depend> <!-- need only if you want to use it! -->
+```
 
 Create a backup file of this package.xml, because when you re-generate moveit files with the setup
 assistant, it is often overwritten even if you do not have the checkbox for package.xml enabled.
@@ -377,7 +377,8 @@ Or if you have a more complex launch file which launches either gazebo or the re
 
 ``roslaunch <your-robot-moveit-package-name> <robot-name>_moveit.launch``
 
-It is important to have the argument ``load_robot:=false`` (default) if you are using Gazebo.
+It is important to have the argument ``load_robot:=false`` (default) if you are using Gazebo,
+because Gazebo will already have loaded the robot.
 
 The output should show no errors, which is a sign that the robot loaded by gazebo is
 recognized and the /tf transforms are ok.
@@ -400,8 +401,8 @@ visual marker somewhere to change the arm pose, and click "Plan & Execute".
 
 ## Under construction
 
-This wiki is goint to be supplemented with instructions on how to set up path navigation,
-sensors and collistion objects with Moveit!.
+This wiki is going to be supplemented with instructions on how to set up path navigation,
+sensors and collision objects with Moveit!.
 
 [JacoMoveItExample]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Testing-Jaco-with-MoveIt 
 [jaco_on_table_moveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table_moveit
