@@ -49,8 +49,8 @@ on [the jaco_gazebo wiki page][jaco_gazebo_wiki].
 
 ### Use with GraspIt
 
-Simple example graspit files which have been converted with [urdf2graspit](https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/urdf2graspit)
-can be found for the Kinova Jaco hand in the directory [jaco\_graspit\_sample](https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_graspit_sample).
+Simple example graspit files which have been converted with [urdf2graspit](https://github.com/JenniferBuehler/graspit-pkgs/wiki/urdf2graspit)
+can be found for the Kinova Jaco hand in the directory [jaco\_graspit\_sample](https://github.com/JenniferBuehler/graspit-pkgs/tree/master/jaco_graspit_sample).
 
 
 [GazeboForJointControl]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Gazebo-plugins-for-controlling-the-joints

@@ -1,7 +1,7 @@
-The package [jaco_on_table][jaco_on_table] provides an example Set-up with the 
-Kinova Jaco arm on a table which you may use for testing all the packages.
-
 Here is how to get started using the Jaco arm with Gazebo.
+
+The package [jaco_on_table][jaco_on_table] provides an example set-up with the 
+Kinova Jaco arm on a table which you may use for testing all the packages.
 
 The following instructions just cover the basics in form of a tutorial.
 Please refer to the [jaco_arm wiki page][jaco_arm_wiki] for more details.
@@ -80,7 +80,7 @@ current pose is achieved by a mix of position and velocity controllers. See also
 You can now send a sensor_msgs/JointState message to the topic */jaco/joint_control* in which
 you specify the velocities of the joints. There is a simple example ROS node which does that for you:
 
-``rosrun jaco_gazebo test_set_joint_state_publisher <joint-number> <velocity>``
+``rosrun jaco_gazebo test_set_joint_state_publisher_vel <joint-number> <velocity>``
 
 This will send a sensor_msgs/JointState message to set the *velocity*
 of *joint-number* i, **i=[0..8]**, and hold this velocity for 5 seconds.
@@ -97,7 +97,7 @@ to make the arm rotate around its first joint a 1 rad/s.
     sensor_msgs/JointState message for *all* joints which are set to zero velocity,
     or for which no velocity value is specified at all.
     You can find an explanation for this [on this wiki page][VelocityPositionControllers].
-    The example test program *test_set_joint_state_publisher* used above does this
+    The example test program *test_set_joint_state_publisher_vel* used above does this
     for you.
 
 *   A gazebo *model* plugin needs to be loaded which takes care of the joint control.

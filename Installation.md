@@ -17,11 +17,11 @@ The following catkin packages are required:
 - Standard ROS packages incl. xacro and urdf
 - [gazebo_ros][gazebo_ros]
 - [gazebo_ros_control][gazebo_ros_control]
-- [optional: MoveIt!](http://moveit.ros.org/): You will need MoveIt! only for the tutorials, it is not required to compile the packages.
+- optional: [MoveIt!](http://moveit.ros.org/): You will need MoveIt! only for the tutorials, it is not required to compile the packages.
 - [roslint](http://wiki.ros.org/roslint) (only while the packages are still in beta)
 - This repository itself: [jaco-arm-pkgs](https://github.com/JenniferBuehler/jaco-arm-pkgs)
 
-Additionally, you *can*, but do not have to, install the common_sensors package. 
+Additionally, you *can*, but do not have to, install the [common_sensors][common_sensors] package. 
 You will only need this if you would like to use the sensor in the tutorials, which is not the default setting.
 Follow instructions [in the README here][common_sensors] to install the packages.
 
@@ -37,16 +37,17 @@ sudo apt-get install \
 ```
   
 
-*Note* On ROS Jade, gazebo-ros-control is not available yet at this point in time,
-so will have to put it in your the catkin ws:
+*Note:* On ROS Jade, gazebo-ros-control is not available yet at this point in time,
+so will have to put it in your the catkin ws, **only for Jade**:
 ```
 cd <catkin_ws>/src
 git clone https://github.com/ros-simulation/gazebo_ros_pkgs.git
 ```
+You only need to keep the directory *gazebo_ros_control* in this repository.
 
-**[optional] Install MoveIt! for the tutorials
+**[optional] Install MoveIt! for the tutorials**
 
-This is not required to compile the packages, but you will need it as 
+This is not required to compile, but you will need it as 
 runtime dependency if you want to do [the MoveIt! tutorial][jaco_moveit_tutorial].
 
 ```
