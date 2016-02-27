@@ -17,7 +17,7 @@ The following catkin packages are required:
 - Standard ROS packages incl. xacro and urdf
 - [gazebo_ros][gazebo_ros]
 - [gazebo_ros_control][gazebo_ros_control]
-- [roslint](http://wiki.ros.org/roslint) (only while the packages are still in beta)
+- [roslint][roslint] (only while the packages are still in beta)
 - *optional:* [MoveIt!](http://moveit.ros.org/). You will need MoveIt! **only for the tutorials**. It is not required to compile the packages.
 - This repository itself: [jaco-arm-pkgs](https://github.com/JenniferBuehler/jaco-arm-pkgs)
 
@@ -35,7 +35,6 @@ sudo apt-get install \
     ros-<distro>-gazebo-ros-control \
     ros-<distro>-roslint
 ```
-  
 
 *Note:* On ROS Jade, gazebo-ros-control is not available yet at this point in time,
 so will have to put it in your the catkin ws, **only for Jade**:
@@ -102,10 +101,10 @@ the documentation will install into the CATKIN_PACKAGE_SHARE_DESTINATION/doc des
 [ros_control]: http://wiki.ros.org/ros_control
 [gazebo_ros_control]: http://wiki.ros.org/gazebo_ros_control
 [gazebo_ros]: http://wiki.ros.org/gazebo_ros
-[KinovaJaco]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Kinvoa-Jaco-arm-example
 [jaco_moveit_tutorial]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Testing-Jaco-with-MoveIt
 [jaco_joints]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_joints
 [jaco_gazebo]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_gazebo
 [kinova_ros]: https://github.com/Kinovarobotics/kinova-ros
 [common_sensors]: https://github.com/JenniferBuehler/common-sensors
 [gazebo-pkgs]: https://github.com/JenniferBuehler/gazebo-pkgs
+[roslint]: http://wiki.ros.org/roslint
