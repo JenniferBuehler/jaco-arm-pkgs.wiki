@@ -17,7 +17,7 @@ The following catkin packages are required:
 - Standard ROS packages incl. xacro and urdf
 - [gazebo_ros][gazebo_ros]
 - [gazebo_ros_control][gazebo_ros_control]
-- [roslint][roslint] (only while the packages are still in beta)
+- [roslint][http://wiki.ros.org/roslint] (only while the packages are still in beta)
 - *optional:* [MoveIt!](http://moveit.ros.org/). You will need MoveIt! **only for the tutorials**. It is not required to compile the packages.
 - This repository itself: [jaco-arm-pkgs](https://github.com/JenniferBuehler/jaco-arm-pkgs)
 
