@@ -19,6 +19,8 @@ The following catkin packages are required:
 - [gazebo_ros_control][gazebo_ros_control]
 - [roslint][http://wiki.ros.org/roslint] (only while the packages are still in beta)
 - *optional:* [MoveIt!](http://moveit.ros.org/). You will need MoveIt! **only for the tutorials**. It is not required to compile the packages.
+- [arm_components_name_manager][arm_components_name_manager] in repository [convenience-pkgs][convenience-pkgs]
+- [convenience_math_functions][convenience_math_functions] in repository [convenience-pkgs][convenience-pkgs]
 - This repository itself: [jaco-arm-pkgs](https://github.com/JenniferBuehler/jaco-arm-pkgs)
 
 Additionally, you *can*, but do not have to, install the [common_sensors][common_sensors] package. 
@@ -108,3 +110,6 @@ the documentation will install into the CATKIN_PACKAGE_SHARE_DESTINATION/doc des
 [common_sensors]: https://github.com/JenniferBuehler/common-sensors
 [gazebo-pkgs]: https://github.com/JenniferBuehler/gazebo-pkgs
 [roslint]: http://wiki.ros.org/roslint
+[arm_components_name_manager]: https://github.com/JenniferBuehler/convenience-pkgs/tree/master/arm_components_name_manager
+[convenience_math_functions]: https://github.com/JenniferBuehler/convenience-pkgs/tree/master/convenience_math_functions
+[convenience-pkgs]: https://github.com/JenniferBuehler/convenience-pkgs
