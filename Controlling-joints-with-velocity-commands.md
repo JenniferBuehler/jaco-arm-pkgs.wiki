@@ -9,14 +9,11 @@ A good example is when executing a joint trajcectory. Of course it is possible t
 use position controllers and just set the joint positions of the subsequent trajectory points.
 However in this case the joints will move in-between trajectory points
 at any velocity determined by the PID controllers, the drivers, etc.
-So this will affect the overall **duration** of the trajectory. 
-If the trajectory was computed along with other moving targets, it is important to
-stick to the exact timings.
+So this will affect the overall **duration** of the trajectory, unless the execution is synchronized at the key frames (which in turn will affect smoothness of execution). If the trajectory was computed along with other moving targets, it is important to stick to the exact timings.
 
-Not only the duration of the trajectory will be affected by altering joint velocities,
-but also the **accuracy**:
-altering the velocities can lead to changes
-in intermediate robot poses assumed at trajectory compuation time.
+Not only the duration of the trajectory may be affected by altering joint velocities,
+but also the **accuracy**: altering the velocities in-between key frames can lead to changes
+in intermediate robot poses assumed at trajectory computation time.
 Even if the changes are small, errors amplify down the kinematic chain, and 
 this can be crucial if the trajectory gets close to obstacles.    
 For example, one joint may have to move faster than another in order to reach
@@ -27,69 +24,67 @@ This can change the expected robot pose in-between trajectory points quite drama
 Also, the importance to **synchronize at trajectory points** is very obvious in this example.
 The synchronization can lead to a **jerky trajectory execution** if some
 joints are faster or slower than the pre-computed velocities. 
-Controlling the arm with velocities instead does not elimitate the need to synchronize, but
+Controlling the arm with velocities instead does not eliminate the need to synchronize, but
 it will make the overall execution much smoother.
 
-Another important drawback to position controllers in regards to trajectory execution
+Another drawback to position controllers in regards to trajectory execution
 is that for continuous joints,
 mostly the shortest distance to the target position is considered the direction to
 move the joint towards. But with collision-sensitive trajectory execution, sometimes
 the joints may actually be required to "go the long way round" in order to avoid 
-obstacles. This can only be done by respecting the target velocity directly specified
-in the joint trajectory.
+obstacles. This can only be done by taking the target velocity directly specified
+in the joint trajectory into account.
 
 Velocity controlled trajectory execution can also be much smoother because
 pre-computed trajectory velocity values often are to be
 interpolated between points (e.g. spline interpolation).
 This requires a fine-grained control of *velocities* in-between trajectory points
-(interpolation between positions can only be done linear for 1DOF joints).
+(interpolation between *positions* can only be done linear for 1DOF joints).
 Execution of such interpolated trajectories is usually a lot smoother.
 
 
-**Cases when position controllers could still be ok**
+**Cases when position controllers could still be OK**
 
 * Robot drivers which take simultaneous position commands for *several* joints and then determine
-that *all* targets have to be reached at the same time, and set the individual joint
+that *all* targets have to be reached at the *same* time, and set the individual joint
 velocities accordingly, can support a more or less accurate trajectory
 execution with position commands. But that is very robot-specific.
 * Very highly resolved joint trajectories can avoid the problem with large deviations
 from intermediate robot poses, as long as the execution is synchronized at
 trajectory points. In this case the individual joint velocities will just alter the total duration
-of the execution. However this still does not prevent collision with other moving targets (e.g. a second 
-moving arm).
+of the execution, unless a "wait" is incurred at key frames to play the trajectory in the given time. If the pre-determined trajectory timings are not met, collisions with other moving targets (e.g. a second moving arm) cannot be avoided.
 
 
 ### Position controllers in addition to velocity controllers
 
-To control an arm via velocity commands, using velocity controllers alone are not
+To control an arm via velocity commands, using velocity controllers alone is not
 necessarily a viable solution. It may work on some robots, but on others (and from Gazebo 5 (?))
-this may not work well at all.
-The reason why is best explained with an example.
+this may not work well at all. The reason why is best explained with an example.
 
-Say we want to control the arm with velocities *only*. And we want it to maintain the current
+Say we want to control the arm **with velocities only**. And we want it to maintain the current
 position by setting all velocities to 0.
 
-This does not work well with PID controllers if setting the desired velocity value
-is not accurate and stable in the robot driver / Gazebo. Take the example:
+This does not work well with PID controllers *if* setting the desired velocity value
+is not accurate and stable in the robot driver or Gazebo. Take the example:
 
-- We want the hand to maintain a position in which it is *stretched out* and pulled down by
-  gravity, so that it would fall down unless an "upwards" force is applied.
-- Gravity will pull it down a tiny bit. Say a joint *j* will have a small "downwards" velocity *v*
-  (because setting velocity *v=0* initially was not very accurate, it will not actually be 0).    
-  Lets assume for this example the gravity will cause a small *negative* velocity *v* for the joint *j*.
-- The PID controller now wants to adjust *v* with a positive force in order to reach
+1. We want the hand to maintain a position in which it is *stretched out* and pulled down by
+  gravity, so that it would fall down unless an "upwards" force (or velocity) is applied. This is shown in Situation (1) in the image.
+2. Gravity *G* will pull it down a tiny bit. This is displayed in situation (2) in the image, which exaggerates the amount of movement for illustration purposes. Lets assume for this example the gravity will cause a small *negative* velocity *v* for the joint *j*.
+3. The PID controller now wants to adjust *v* with a positive "upwards" force in order to reach
   a velocity of 0 again (because right now *v* is negative). This is fine, because we want the
-  arm to move a tiny bit up again.
-- But now that the *v* is positive while the arm moves up,
+  arm to move a tiny bit up again. So the joint *does* move up, but because of the gravity, the target velocity
+  can't be met accurately (the link on the joint is "dragged down" a bit while moving), so it doesn't make it
+  all the way back up to the 0 position before the next update time step.
+4 But now that the *v* is positive while the arm moves up,
   the PID demands a *negative* ("downwards") force for *j* again,
   to reach *v=0*. However it is very likely that *j* has not made it back up to its
   original position yet: because of the effect of gravity it will take longer to move up than it took
   to fall down. Now we even give it an additional "downwards" spin with the negative force,
-  and the effect will amplify over several iterations.
+  and the effect will amplify over several iterations, causing the arm to collapse.
 
 And here we get the problem: The arm will slowly collapse, because it
-never gets "upwards" force applied for long enogh in order for to the joints
-to counter the effects of gravity. The PID commands even reinforce the collapse movement.
+never gets "upwards" force applied for long enough in order for to the joints
+to counter the effects of gravity. The PID commands *even reinforce* the collapse movement.
 This is an unstable solution.
 
 What is missing, is a reference at which *pose* to maintain the arm.
@@ -106,7 +101,7 @@ This issue can be alleviated by adding position controllers in addition to veloc
 
 It is still possible for an external controller to send only velocity commands. The additional
 position controller can be maintained internally by the driver / Gazebo plugin 
-(some robot arms may actually do this, I believe for example the Jaco arm drivers must be considering this). 
+(some robot arms may actually do this, I believe for example the Jaco arm drivers must be considering this, because I didn't have this problem while working on the real arm). 
 The last known position for each joint has to be remembered and held for as long as 0 velocity
 commands are arriving for that joint.
 
@@ -132,12 +127,12 @@ stable velocity values.
 
 Some robot drivers may not have that problem, and when setting a certain velocity,
 it may be extremely close to the velocity specified. However this is not the
-case with Gazebo 5.0, and probably some robot drivers as well.
+case with Gazebo 5.0, and probably not with some robot drivers as well.
 
 *Note*:    
-Refering to Gazebo 5.0 at the time of writing. If I remember correctly,
+Referring to Gazebo 5.0 at the time of writing. If I remember correctly,
 in Gazebo 2.0 Joint::SetVelocity() set the joint velocity to exactly the given speed, so the issue
-would not appear. However I will have to verify this again which I will do soon.
+would not appear. However I will have to verify this again which I will hopefully get around to soon.
 If that is the case, it is a good thing that Gazebo is now more realistic in its simulation.
 However this also requires new (more realistic) joint controller implementations.
 
