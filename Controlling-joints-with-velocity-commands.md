@@ -70,24 +70,26 @@ is not accurate and stable in the robot driver or Gazebo. Take the example:
 
 [[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/TrajectoryWithVelocity.png|Velocity controllers problem]]
 
-1. We want the hand to maintain a position in which it is *stretched out* and pulled down by
+1. We want the arm to maintain a position in which it is *stretched out*, while it is also pulled down by
   gravity, so that it would fall down unless an "upwards" force (or velocity) is applied.
-  This is shown in Situation (1) in the image. However, gravity *G* will pull it down a tiny bit.
+  This is shown in situation (1) in the image. We start with velocity *v=0* in the horizontal position.
+  Gravity *G* will now pull down the arm a tiny bit.
   Lets assume for this example the gravity will cause a small *negative* velocity *v* for the joint *j*.
-2. In-between PID update steps, the arm will now have moved a tiny bit down due to gravity. This is displayed in situation (2)
+2. In the next PID update step, the arm will now have moved a tiny bit down due to gravity. This is displayed in situation (2)
    in the image, which exaggerates the amount of movement for illustration purposes.
-  The PID controller now wants to adjust *v* with a positive "upwards" force in order to reach
-  a velocity of 0 again (because right now a negative *v* is detected). This is fine, because we want the
-  arm to move a tiny bit up again. However, gravity will decrease the actual velocity
-  just a tad compared to the target velocity - the PID controller has to adjust for the effect of gravity
-  over time. It cannot do this in only one step, because the error is just caused now.
-3. With the velocity positive again, the joint *does* cause an upwards movement, but the target velocity
+   The joint sensors read a small negative velocity, so 
+   the PID controller now wants to adjust *v* with a positive "upwards" force in order to reach
+  a velocity of 0 again. This is fine, because we want the
+  arm to move up again. The amount of positive velocity is then determined, but in reality gravity will decrease
+  the actual velocity just a tad, compared to the target velocity: the PID controller has to adjust for the effect of gravity
+  *over time*. It cannot do this in the current step already, because the error is just being caused in the coming movement.
+3. So with the velocity positive again, the joint *did* cause an upwards movement, but the target velocity
   was not met exactly (the link has been unpredictably "dragged down" during movement). Therefore,
-  it does not make it all the way back up to the 0 position in this time step - it would need at least one
-  more time step to get back.
+  it does not make it all the way back up to the 0 position - it would need at least one
+  more time step to get back up.
   **But:** now that *v* is positive while the arm moves up,
   the PID demands a *negative* ("downwards") force for *j* again,
-  to reach *v=0*.
+  to reach *v=0*. Now the trouble begins.
 4. Now we even gave the joint an additional "downwards" spin with the negative force, with is amplified
   even more by the gravity, just as in Step (1). Even if this effect is very small, and tiny update steps are chosen,
   the effect will amplify over several iterations, eventually causing the arm to collapse.
