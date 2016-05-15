@@ -67,6 +67,9 @@ position by setting all velocities to 0.
 This does not work well with PID controllers *if* setting the desired velocity value
 is not accurate and stable in the robot driver or Gazebo. Take the example:
 
+
+[[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/TrajectoryWithVelocity.png|Velocity controllers problem]]
+
 1. We want the hand to maintain a position in which it is *stretched out* and pulled down by
   gravity, so that it would fall down unless an "upwards" force (or velocity) is applied. This is shown in Situation (1) in the image.
 2. Gravity *G* will pull it down a tiny bit. This is displayed in situation (2) in the image, which exaggerates the amount of movement for illustration purposes. Lets assume for this example the gravity will cause a small *negative* velocity *v* for the joint *j*.
@@ -101,7 +104,8 @@ This issue can be alleviated by adding position controllers in addition to veloc
 
 It is still possible for an external controller to send only velocity commands. The additional
 position controller can be maintained internally by the driver / Gazebo plugin 
-(some robot arms may actually do this, I believe for example the Jaco arm drivers must be considering this, because I didn't have this problem while working on the real arm). 
+(some robot arms may actually do this, I believe for example the Jaco arm drivers must be considering this,
+because I did not have this problem while working on the real arm). 
 The last known position for each joint has to be remembered and held for as long as 0 velocity
 commands are arriving for that joint.
 
