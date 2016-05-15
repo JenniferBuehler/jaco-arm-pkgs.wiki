@@ -87,11 +87,12 @@ is not accurate and stable in the robot driver or Gazebo. Take the example:
   was not met exactly (the link has been unpredictably "dragged down" during movement). Therefore,
   it does not make it all the way back up to the 0 position - it would need at least one
   more time step to get back up.
-  **But:** now that *v* is positive while the arm moves up,
+  This would be fine in general, but: now that *v* is positive while the arm is moving back up,
   the PID demands a *negative* ("downwards") force for *j* again,
   to reach *v=0*. Now the trouble begins.
-4. Now we even gave the joint an additional "downwards" spin with the negative force, with is amplified
-  even more by the gravity, just as in Step (1). Even if this effect is very small, and tiny update steps are chosen,
+4. We now even gave the joint an additional "downwards" spin with the negative force. Then we
+  additionally have the gravity effect, which amplifies the downwards spin, just as it did in step (1).
+  Even if this effect is very small, and tiny update steps are chosen,
   the effect will amplify over several iterations, eventually causing the arm to collapse.
 
 And here we get the problem: The arm will slowly collapse, because it
