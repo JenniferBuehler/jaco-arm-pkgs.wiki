@@ -54,6 +54,7 @@ runtime dependency if you want to do [the MoveIt! tutorial][jaco_moveit_tutorial
 ```
 sudo apt-get install \
     ros-<distro>-moveit-core \
+    ros-<distro>-moveit-ros \
     ros-<distro>-moveit-planners-ompl \
     ros-<distro>-moveit-fake-controller-manager \
     ros-<distro>-moveit-simple-controller-manager \

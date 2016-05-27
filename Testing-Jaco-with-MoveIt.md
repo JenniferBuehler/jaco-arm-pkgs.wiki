@@ -66,6 +66,7 @@ in the MoveIt! control panel. The robot in Gazebo should be executing the path,
 If you get no problems with executing a few random trajectories, you are good
 to go using the Jaco on the table and MoveIt!.
 
+
 *Hint:*
 
 By default, the official MoveItSimpleControllerManager [moveit_plugins/moveit_simple_controller_manager](http://wiki.ros.org/moveit_simple_controller_manager)
@@ -75,6 +76,12 @@ separately: it supports the virtual joint and therefore mobile robots.
 The virtual joint movement will be sent on as a path to be navigated by the robot.           
 Switch between both options by uncommenting/commenting the line in this file:   
 ``rosed jaco_on_table_moveit JacoOnTable_moveit_controller_manager.launch.xml``
+
+**Step 2 and 3 together**
+
+You can also run step 2 and 3 together in one launch file:
+
+``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
 
 
 ### Notes and troubleshooting 
