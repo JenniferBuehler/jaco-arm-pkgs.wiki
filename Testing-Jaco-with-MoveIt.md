@@ -83,6 +83,8 @@ You can also run step 2 and 3 together in one launch file:
 
 ``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
 
+Be careful though with trying to launch all 3 steps from one launch file, in the past I have
+experienced TF errors in MoveIt! if Gazebo was not fully loaded before MoveIt! was.
 
 ### Notes and troubleshooting 
 
@@ -108,14 +110,6 @@ execution:
 
 For more details about the trajectory execution, please also refer to the [wiki page for jaco_gazebo][jaco_gazebo_wiki].
 
-*Hint*
-
-There is a convenience file which launches Step 2 and 3 together:
-
-``roslaunch jaco_on_table_moveit jaco_on_table_moveit_rviz.launch``
-
-Be careful with trying to launch all 3 from one launch file, in the past I have
-experienced TF errors in MoveIt! if Gazebo was not fully loaded before MoveIt! was.
 
 ### MoveIt! for your Jaco robot
 

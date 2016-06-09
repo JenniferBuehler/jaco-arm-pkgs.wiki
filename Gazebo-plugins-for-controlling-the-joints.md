@@ -1,6 +1,6 @@
 There are currently two options to control the joints of the example [Kinova Jaco arm][KinovaJaco]:
 
-1. Using the locally implemented controllers of package [gazebo_joint_control][gazebo_joint_control_wiki]. This is described on this wiki page.
+1. Using the controllers of package [gazebo_joint_control][gazebo_joint_control_wiki]. This is described on this wiki page.
 2. Using [gazebo_ros_control][gazebo_ros_control] hardware interfaces, [described on this wiki][JacoROSControl].
 
 There are some limitations for using [ros_control][ros_control] (option 2) at the moment.
@@ -8,7 +8,7 @@ If you would like to learn more about the limited support
 of [ros_control][ros_control] and would like to try it out, please refer to [the ROS control wiki][JacoROSControl].
 
 See also the documentation on [gazebo_joint_control][gazebo_joint_control_wiki] for more details
-about the local implementation.
+about the controllers used in option (1).
 
 Please also check out the [tutorial for Jaco in Gazebo][jaco_gazebo_tutorial] which guides you 
 through using the example setup [jaco_on_table][jaco_on_table] with Gazebo and joint controllers.

@@ -11,10 +11,6 @@ Addionally to the dependencies installed with joint-control-pkgs, you will need 
 - [gazebo_ros_control][gazebo_ros_control]
 - *optional:* [MoveIt!](http://moveit.ros.org/). You will need MoveIt! **only for the tutorials**. It is not required to compile the packages.
 
-Additionally, you *can*, but do not have to, install the [common_sensors][common_sensors] package. 
-You will only need this if you would like to use the sensor in the tutorials, which is not the default setting.
-Follow instructions [in the README here][common_sensors] to install the packages.
-
 On Ubuntu/debian, you may install the ROS packages using the package manager
 
 ``sudo apt-get install ros-<distro>-gazebo-ros-control ``
@@ -26,6 +22,12 @@ cd <catkin_ws>/src
 git clone https://github.com/ros-simulation/gazebo_ros_pkgs.git
 ```
 You only need to keep the directory *gazebo_ros_control* in this repository.
+
+**[optional] Install common_sensors**
+
+Additionally, you *can*, but do not have to, install the [common_sensors][common_sensors] package. 
+You will only need this if you would like to use the sensor in the tutorials, which is not the default setting.
+Follow instructions [in the README here][common_sensors] to install the packages.
 
 **[optional] Install MoveIt! for the tutorials**
 

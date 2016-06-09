@@ -58,7 +58,7 @@ First, load up the jaco simulation and the controllers:
 ``roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch load_ros_controllers:=true load_velocity_controller:=false``
 
 The argument *load_ros_controllers* triggers loading up the [ros_control][ros_control] controllers
-instead of using the [local implementation of joint controls][JacoControlLocalImpl].    
+instead of using the [gazebo_joint_control][gazebo_joint_control] implementation.    
 By default, velocity controllers are loaded. If you
 would like to use position controllers *instead*, you can specify the additional
 argument ``load_velocity_controller:=false``. With the ROS controllers, you can either load velocity *or* 
@@ -114,9 +114,8 @@ You can also change the configuration YAML file to be loaded in this launch file
 ``rosed jaco_on_table jaco_on_table_gazebo_controlled.launch``
 
 Note that this launch file also offers the option to load up the
-[local implementation of joint controls][JacoControlLocalImpl], so you only
-need to pay attention to the settings when argument ``load_ros_controllers:=true``.
-
+[gazebo_joint_control][gazebo_joint_control] implementation to control the joints.
+So you only need to pay attention to the settings when argument ``load_ros_controllers:=true``.
 
 ### Using your own launch file
 
@@ -165,7 +164,7 @@ to load the Gazebo plugin for the Jaco robot on the table.
 ### Referenced wiki pages
 
 * [Position controllers in addition to velocity controllers][VelocityPositionControllers]
-* [Local controller implementation][JacoControlLocalImpl]
+* [Controller implementation in gazebo_joint_control][gazebo_joint_control]
 
 
 
@@ -186,5 +185,5 @@ to load the Gazebo plugin for the Jaco robot on the table.
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
 [VelocityPositionControllers]:  https://github.com/JenniferBuehler/joint-control-pkgs/wiki/Controlling-joints-with-velocity-commands
 [GazeboRosControlPlugin]: http://docs.ros.org/hydro/api/gazebo_ros_control/html/classgazebo__ros__control_1_1GazeboRosControlPlugin.html
-[JacoControlLocalImpl]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Gazebo-plugins-for-controlling-the-joints
+[gazebo_joint_control]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/gazebo_joint_control 
 [jaco_gazebo]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_gazebo
