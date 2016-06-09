@@ -101,7 +101,7 @@ You can change the default timeout factor in
 
 with the field *allowed_goal_duration_margin*.
 
-Also, if you would like to adjust the maximum velocities applied to trajectory
+Also, if you would like to adjust the parameters for the trajectory
 execution:
 
 ``rosed jaco_gazebo JointTrajectoryParams.yaml``

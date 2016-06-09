@@ -119,7 +119,7 @@ Lauch the robot as before:
 This launch file also brings up the trajectory action server.
 You can now reach the action server on the topic */jaco/joint_trajectory_action/*.
 You may either send your own JointTrajectory, or use *RViz* to generate one, as described in
-[this tutorial][JacoMoveitTutorial].
+[the jaco MoveIt! tutorial][JacoMoveitTutorial].
 
 For more details about the trajectory execution, please also refer to the [wiki page for jaco_gazebo][jaco_gazebo_wiki].
 
@@ -161,7 +161,7 @@ Learn how to execute a joint trajectory using MoveIt! with the *RViz* plugin in
 [config/JointTrajectoryParams.yaml]: https://github.com/JenniferBuehler/jaco-arm-pkgs/blob/master/jaco_arm/jaco_gazebo/config/JointTrajectoryParams.yaml
 [GazeboROSTutorial]: http://gazebosim.org/tutorials?tut=ros_control.
 [jaco_joints]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_joints
-[VelocityPositionControllers]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Controlling-joints-with-velocity-commands
+[VelocityPositionControllers]:  https://github.com/JenniferBuehler/joint-control-pkgs/wiki/Controlling-joints-with-velocity-commands
 [JacoROSControl]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Using-gazebo_ros_control-for-the-Jaco-arm
 [joint_state_publisher]: http://wiki.ros.org/joint_state_publisher
 [jaco_gazebo]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_gazebo
