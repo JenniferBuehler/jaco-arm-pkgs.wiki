@@ -81,4 +81,4 @@ catkin_make
 [convenience-pkgs]: https://github.com/JenniferBuehler/convenience-pkgs
 [joint-control-pkgs]: https://github.com/JenniferBuehler/joint-control-pkgs
 [joint-control-pkgs-wiki]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki 
-[joint-control-pkgs-wiki-install]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/Install.md 
+[joint-control-pkgs-wiki-install]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/Install 
