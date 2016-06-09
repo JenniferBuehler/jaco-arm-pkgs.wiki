@@ -6,6 +6,7 @@ There are currently two options to control the joints of the example [Kinova Jac
 There are some limitations for using [ros_control][ros_control] (option 2) at the moment.
 If you would like to learn more about the limited support
 of [ros_control][ros_control] and would like to try it out, please refer to [this wiki page][JacoROSControl].
+
 See also the [documentation on gazebo_joint_control][gazebo_joint_control_wiki] for more details
 about the local implementation.
 
@@ -35,7 +36,7 @@ In this launch file you can also change the configuration YAML file to be loaded
 
 ### Joint trajectory execution
 
-The package [joint_trajectory_execution][joint_trajectory_execution]
+The package [joint_trajectory_execution][joint_trajectory_execution_wiki]
 offers a ROS action server which provides joint trajectory execution of
 a [control_msgs/FollowJointTrajectoryAction][FollowJointTrajectoryAction].
 
@@ -50,7 +51,7 @@ by the launch file [jaco_on_table_gazebo_controlled.launch][jaco_on_table_gazebo
 ``rosed jaco_gazebo JointTrajectoryParams.yaml``    
 
 You may use this file as template, or adjust values directly.
-More about the paramterers can be found on the [joint_trajectory_execution wiki][joint_trajectory_execution]
+More about the paramterers can be found on the [joint_trajectory_execution wiki][joint_trajectory_execution_wiki]
 
 This example launch file provides the option to enable or disable velocity controllers: 
 
@@ -61,8 +62,8 @@ This example launch file provides the option to enable or disable velocity contr
 * [Tutorial for Jaco in Gazebo][jaco_gazebo_tutorial]
 * [Position controllers in addition to velocity controllers][VelocityPositionControllers]
 * [Using ros_control with Jaco][JacoROSControl]
-* [gazebo_joint_control][gazebo_joint_control]
-* [joint_trajectory_execution][joint_trajectory_execution]
+* [gazebo_joint_control][gazebo_joint_control_wiki]
+* [joint_trajectory_execution][joint_trajectory_execution_wiki]
 
 [JacoControlConfig]: https://github.com/JenniferBuehler/jaco-arm-pkgs/blob/master/jaco_arm/jaco_gazebo/config/JacoControl.yaml
 [JacoControlLocalConfig]: https://github.com/JenniferBuehler/jaco-arm-pkgs/blob/master/jaco_arm/jaco_gazebo/config/JacoControlLocalImpl.yaml
@@ -89,5 +90,5 @@ This example launch file provides the option to enable or disable velocity contr
 [jaco_gazebo_tutorial]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Jaco-example-in-Gazebo
 [JacoTrajectoryActionServer]: https://github.com/JenniferBuehler/jaco-arm-pkgs/blob/master/jaco_arm/jaco_joints/include/jaco_joints/JacoTrajectoryActionServer.h
 [arm_components_name_manager_wiki]: https://github.com/JenniferBuehler/convenience-pkgs/wiki/Arm-components-name-manager
-[gazebo_joint_control]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/gazebo_joint_control
-[joint_trajectory_execution]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/joint_trajectory_execution
+[gazebo_joint_control_wiki]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/gazebo_joint_control
+[joint_trajectory_execution_wiki]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/joint_trajectory_execution

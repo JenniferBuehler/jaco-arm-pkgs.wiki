@@ -10,7 +10,6 @@ Addionally to the dependencies installed with joint-control-pkgs, you will need 
 
 - [gazebo_ros_control][gazebo_ros_control]
 - *optional:* [MoveIt!](http://moveit.ros.org/). You will need MoveIt! **only for the tutorials**. It is not required to compile the packages.
-- This repository itself: [jaco-arm-pkgs](https://github.com/JenniferBuehler/jaco-arm-pkgs)
 
 Additionally, you *can*, but do not have to, install the [common_sensors][common_sensors] package. 
 You will only need this if you would like to use the sensor in the tutorials, which is not the default setting.
