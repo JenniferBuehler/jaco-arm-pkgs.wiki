@@ -4,7 +4,8 @@ The package [jaco_on_table][jaco_on_table] provides an example set-up with the
 Kinova Jaco arm on a table which you may use for testing all the packages.
 
 The following instructions just cover the basics in form of a tutorial.
-Please refer to the [jaco_arm wiki page][jaco_arm_wiki] for more details.
+Please refer to the [jaco_arm wiki page][jaco_arm_wiki] which references
+documentation to all packages involved.
 
 ## Loading up the basic arm
 
@@ -23,13 +24,12 @@ test purposes.
 
 There are currently two options to control the joints of the example Kinova Jaco arm:
 
-1. Using the locally implemented controllers in the package [jaco_gazebo][jaco_gazebo].
+1. Using the [gazebo_joint_control][gazebo_joint_control_wiki] controllers (see also package [jaco_gazebo][jaco_gazebo_wiki] for more details).
 2. Using [gazebo_ros_control][gazebo_ros_control] hardware interfaces.
 
 There are some limitations for using [ros_control][ros_control] (option 2) at the moment,
 therefore this wiki page will focus on option 1. If you would like to learn more about the limited support
-of [ros_control][ros_control] and would like to try it out, please refer to the wiki page about [Jaco and ros_control][JacoROSControl]
-and the [jaco_gazebo wiki page][jaco_gazebo_wiki].
+of [ros_control][ros_control] and would like to try it out, please refer to the wiki page about [Jaco and ros_control][JacoROSControl].
 
 You can use the following launch file to bring up the example jaco on a table (using option 1):
 
@@ -108,35 +108,26 @@ to make the arm rotate around its first joint a 1 rad/s.
 
 **Executing a joint trajectory**
 
-The package [jaco_gazebo][jaco_gazebo] along with [jaco_joints][jaco_joints]
+The package [jaco_gazebo][jaco_gazebo]
 offers a ROS action server which provides joint trajectory execution of
 a [control_msgs/FollowJointTrajectoryAction][FollowJointTrajectoryAction].
+It uses the implementation in packages [gazebo_joint_control][gazebo_joint_control_wiki].
 
 Lauch the robot as before:
 
 ``roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch``
 
-This launch file also brings up the trajectory action server.
 You can now reach the action server on the topic */jaco/joint_trajectory_action/*.
 You may either send your own JointTrajectory, or use *RViz* to generate one, as described in
-[the jaco MoveIt! tutorial][JacoMoveitTutorial].
+[the jaco MoveIt! tutorial][jaco_moveit_tutorial].
 
 For more details about the trajectory execution, please also refer to the [wiki page for jaco_gazebo][jaco_gazebo_wiki].
-
-*Important*    
-While you use trajectory execution, you *may not* have the argument ``load_joint_state_publisher:=true``.
-Because if you do, you will have two competing controllers, one that tries to set the positions to
-the angles as set in the GUI, the other which tries to execute a trajectory.
-
-*Note*    
-Trajectory execution will not work if ``load_ros_controllers:=true``,
-because the default gazebo ROS controller can load only either position *or* velocity controllers.
 
 
 ## Where to next?
 
 Learn how to execute a joint trajectory using MoveIt! with the *RViz* plugin in
-[this tutorial][JacoMoveitTutorial].
+[this tutorial][jaco_moveit_tutorial].
 
 
 ## Referenced wiki pages
@@ -171,3 +162,6 @@ Learn how to execute a joint trajectory using MoveIt! with the *RViz* plugin in
 [jaco_arm_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Kinvoa-Jaco-arm-example
 [jaco_gazebo_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Gazebo-plugins-for-controlling-the-joints
 [JacoTrajectoryActionServer]: https://github.com/JenniferBuehler/jaco-arm-pkgs/blob/master/jaco_arm/jaco_joints/include/jaco_joints/JacoTrajectoryActionServer.h
+[gazebo_joint_control_wiki]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/gazebo_joint_control
+[joint_trajectory_execution_wiki]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/joint_trajectory_execution
+[jaco_moveit_tutorial]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Testing-Jaco-with-MoveIt

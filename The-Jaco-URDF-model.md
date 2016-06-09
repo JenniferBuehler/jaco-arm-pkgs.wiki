@@ -25,17 +25,13 @@ You can load up the robot without joint controllers for test purposes, or as a s
 integrate your own controllers.
 
 The basic URDF file does *not* load the Gazebo joint controllers, so **the arm will collapse after loading**.
-The [jaco_gazebo wiki page][jaco_gazebo_wiki] includes instructions on how to load up the 
+The [Jaco Gazebo tutorial][jaco_gazebo_tutorial] includes instructions on how to load up the 
 Jaco *with* constroller instead.
 
 You can either 
 
 1. use the example launch file or
 2. spawn the robot URDF separately 
-
-This was last tested on *ROS Jade*. On older versions you may get problems (e.g. robot bursting apart), this is because the controller is
-not loaded (see next section on how to load the controller plugins).
-
 
 **Option 1. Use example launch file to start gazebo and load robot**
 
@@ -104,7 +100,8 @@ based on the following frame (which is of course a template only):
 		<xacro:your-robot-macro parent="robot_base"/>
 		
 		<!-- Add the JACO arm to the given parent link with the given transforms -->
-	    <xacro:jaco_arm parent="link-on-your-robot" mass_divider="2" finger_mass_divider="1">
+	    <xacro:jaco_arm parent="link-on-your-robot"
+                        mass_divider="2" finger_mass_divider="1">
 	      <origin xyz="0 0 0" rpy="0 0 0" />
           <!-- set to true if you would like to add <transmission> tags -->
           <xacro:arg name="add_transmission_pos" default="true"/>
@@ -112,6 +109,9 @@ based on the following frame (which is of course a template only):
 	    </xacro:jaco_arm>
 	</robot>
 ```
+
+The ``mass_divider`` parameters can be used to make the whole robot lighter or heavier.
+The *origin* tag is the transform used for the joint connecting *arm_support_link* with the jaco arm.
 
 The important thing is to include the macro *xacro:jaco_arm* and declare the parent link as
 a link in your other robot to which you want to attach the arm
@@ -157,6 +157,7 @@ described on the [jaco_gazebo wiki page][jaco_gazebo_wiki].
 
 [KinovaWebsite]: http://www.kinovarobotics.com
 [jaco_moveit_tutorial]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Testing-Jaco-with-MoveIt
+[jaco_gazebo_tutorial]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Jaco-example-in-Gazebo
 [jaco_moveit_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Setup-Jaco-with-MoveIt
 [jaco_gazebo]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_arm/jaco_gazebo
 [jaco_gazebo_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Gazebo-plugins-for-controlling-the-joints 

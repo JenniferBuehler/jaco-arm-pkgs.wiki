@@ -106,6 +106,7 @@ execution:
 
 ``rosed jaco_gazebo JointTrajectoryParams.yaml``
 
+For more details about the trajectory execution, please also refer to the [wiki page for jaco_gazebo][jaco_gazebo_wiki].
 
 *Hint*
 
@@ -116,8 +117,18 @@ There is a convenience file which launches Step 2 and 3 together:
 Be careful with trying to launch all 3 from one launch file, in the past I have
 experienced TF errors in MoveIt! if Gazebo was not fully loaded before MoveIt! was.
 
+### MoveIt! for your Jaco robot
+
+If you want to use your own URDF and put the Jaco model on it, 
+please refer to the [jaco_description wiki][jaco_description_wiki]. 
+You will then also have to add MoveIt! support for it, which
+is documented in the [jaco_moveit wiki][jaco_moveit_wiki].
+
+[jaco_moveit_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Setup-Jaco-with-MoveIt
+[jaco_description_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/The-Jaco-URDF-model
 [SetupJacoMoveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Setup-Jaco-with-MoveIt
 [jaco_on_table_moveit]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table_moveit
 [jaco_on_table]: https://github.com/JenniferBuehler/jaco-arm-pkgs/tree/master/jaco_tutorial/jaco_on_table
 [Installation]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Installation
 [moveit_controller_multidof]: https://github.com/JenniferBuehler/moveit-pkgs/tree/master/moveit_controller_multidof
+[jaco_gazebo_wiki]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Gazebo-plugins-for-controlling-the-joints

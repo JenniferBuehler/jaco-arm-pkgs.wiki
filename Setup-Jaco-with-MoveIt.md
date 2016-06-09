@@ -14,25 +14,27 @@ The screenshots in the instructions are for the example [jaco_on_table][jaco_on_
 
 ## 1. Build your own robot model
 
-Build your own robot model which includes the jaco arm (see also [the jaco_description wiki page][jaco_description_wiki]).
+Build your own robot model which includes the jaco arm.
+This step is described in detail on [the jaco_description wiki page][jaco_description_wiki],
+and only briefly summarized here.
 
 Include the jaco arm by using the file *jaco\_description/urdf/jaco.urdf.xacro*.
 
 For example:
 
+```xml
+    <xacro:include filename="$(find jaco_description)/urdf/jaco.urdf.xacro"/>
+        ....
+    <!-- include jaco_arm -->
+    <xacro:jaco_arm parent="arm_support_link"
+                    mass_divider="2"
+                    finger_mass_divider="1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <!-- set to true if you would like to add <transmission> tags -->
+      <xacro:arg name="add_transmission_pos" default="true"/>
+      <xacro:arg name="add_transmission_vel" default="true"/>
+    </xacro:jaco_arm>
 ```
-	    <xacro:include filename="$(find jaco_description)/urdf/jaco.urdf.xacro"/>
-			....
-	    <!-- include jaco_arm -->
-	    <xacro:jaco_arm parent="arm_support_link" mass_divider="2" finger_mass_divider="1">
-	      <origin xyz="0 0 0" rpy="0 0 0" />
-          <!-- set to true if you would like to add <transmission> tags -->
-          <xacro:arg name="add_transmission_pos" default="true"/>
-          <xacro:arg name="add_transmission_vel" default="true"/>
-	    </xacro:jaco_arm>
-```
-
-The *origin* tag is the transform used for the joint connecting *arm\_support\_link* with the jaco arm.
 
 Make sure that a gazebo plugin is loaded for the model which
 publishes JointState messages for all moving joints in the

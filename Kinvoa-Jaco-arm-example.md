@@ -43,7 +43,7 @@ The package [jaco_gazebo][jaco_gazebo] includes an [example URDF][gzplugin_joint
 which loads the jaco arm *including* the model plugins.
 
 Please refer to the [tutorial for Jaco and Gazebo][jaco_gazebo_tutorial] to learn how to
-launch the Jaco in Gazebo using the controllers. More details about the controllers are also included
+launch the Jaco in Gazebo using the controllers. More details about the controllers can be found
 on [the jaco_gazebo wiki page][jaco_gazebo_wiki].
 
 
