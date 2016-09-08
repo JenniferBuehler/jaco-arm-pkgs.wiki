@@ -67,7 +67,7 @@ position controllers, so setting this argument to false will automatically selec
 The **robot will collapse at first**, until the controllers are loaded.
 You may now control the robot by sending command messages, e.g. with
 
-``rostopic pub -1 /jaco/arm_1_joint_position_controller/command std_msgs/Float64 "data: -1"``
+``rostopic pub -1 /jaco/jaco_arm_1_joint_position_controller/command std_msgs/Float64 "data: -1"``
 
 or you may use RQT as described in [the Gazebo control tutorial][GazeboROSTutorial].
 
@@ -85,7 +85,7 @@ The arm should slowly sink down. This is the problem [described here][VelocityPo
 using velocity commands only.   
 You can now send velocity commands to the robot, use for example
 
-``rostopic pub -1 /jaco/arm_0_joint_velocity_controller/command std_msgs/Float64 "data: 1"``
+``rostopic pub -1 /jaco/jaco_arm_0_joint_velocity_controller/command std_msgs/Float64 "data: 1"``
 
 to make the arm rotate around its first joint. Or, use the RQT gui to publish command messages.
 
@@ -133,15 +133,15 @@ You can use a launch file like this for example to load up the position controll
   <!-- load the controllers -->
   <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
     output="screen" ns="/jaco" 
-    args="arm_0_joint_position_controller 
-          arm_1_joint_position_controller 
-          arm_2_joint_position_controller 
-          arm_3_joint_position_controller
-          arm_4_joint_position_controller 
-          arm_5_joint_position_controller
-          finger_joint_0_position_controller
-          finger_joint_2_position_controller
-          finger_joint_4_position_controller
+    args="jaco_arm_0_joint_position_controller 
+          jaco_arm_1_joint_position_controller 
+          jaco_arm_2_joint_position_controller 
+          jaco_arm_3_joint_position_controller
+          jaco_arm_4_joint_position_controller 
+          jaco_arm_5_joint_position_controller
+          jaco_finger_joint_0_position_controller
+          jaco_finger_joint_2_position_controller
+          jaco_finger_joint_4_position_controller
           joint_state_controller"/>
 </launch>
 ```

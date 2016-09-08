@@ -106,16 +106,16 @@ add an extra group for the Hand only.
 2.  Click "Add group" again and name it **"Hand"** and choose *None* as the kinematics solver. Leave other parameters as default.    
     This time, click "Add links" and add the following links by clicking on the ``>`` to move them to the right-hand side box.
     After you finish, click "Save".           
-    - *6\_hand\_limb*
-    - *8_finger_index*
-    - *9_finger_index_tip*
-    - *8_finger_thumb*
-    - *9_finger_thumb_tip*
-    - *8_finger_pinkie*
-    - *9_finger_pinkie_tip*
-    - *7_finger_mount_index*
-    - *7_finger_mount_thumb*
-    - *7_finger_mount_pinkie*      
+    - *jaco_6\_hand\_limb*
+    - *jaco_8_finger_index*
+    - *jaco_9_finger_index_tip*
+    - *jaco_8_finger_thumb*
+    - *jaco_9_finger_thumb_tip*
+    - *jaco_8_finger_pinkie*
+    - *jaco_9_finger_pinkie_tip*
+    - *jaco_7_finger_mount_index*
+    - *jaco_7_finger_mount_thumb*
+    - *jaco_7_finger_mount_pinkie*      
     [[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/MoveItSetup4.png|MoveIt]]
 -->
 
