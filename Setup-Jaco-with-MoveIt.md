@@ -119,7 +119,7 @@ add an extra group for the Hand only.
     [[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/MoveItSetup4.png|MoveIt]]
 -->
 
-2. Create another group called **"All"** in which you add all links/joints of your robot.      
+2. Create another group called **"All"** in which you add all links/joints of your robot. Leave the Kinematic Solver on **"None"**.   
     If your robot does not contain any other mobile joints,
     it is enough to add all links of the jaco arm *only* with "Add Links", adding all links starting from **0\_baseA**.
     *IMPORTANT*: If you have a mobile robot with other mobile joints than the jaco joints, you have to add the whole robot here, 
