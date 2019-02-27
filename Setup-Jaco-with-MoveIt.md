@@ -361,7 +361,6 @@ You may of course launch the included launch files separately, but adding them t
 existing *{your robot URDF name}_moveit_controller_manager.launch.xml* will launch it with
 MoveIt! automatically, so his is convenient.
 
-
 #### 6.3. Test the controllers
 
 Now, you can test if the action connects to your robot:
