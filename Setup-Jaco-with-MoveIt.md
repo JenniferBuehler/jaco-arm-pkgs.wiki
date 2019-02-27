@@ -348,7 +348,7 @@ You may configure the parameters in *jaco_moveit/config/moveit_simple_controller
 
 *Alternatively*, if you would like to use the Multi-DOF controller, include the launch file:
 
-````
+```
 	<launch>
 	  <include file="$(find jaco_moveit)/launch/jaco_moveit_controller_manager.launch" />
 	</launch>
