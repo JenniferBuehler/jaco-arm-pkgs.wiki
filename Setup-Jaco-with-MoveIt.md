@@ -338,7 +338,7 @@ To use the built-in MoveIt! controller manager, in the *existing* file
   *{your-package-name}/launch/{your robot URDF name}_moveit_controller_manager.launch.xml*,    
 include the launch file:
 
-````
+```
 	<launch>
 	  <include file="$(find jaco_moveit)/launch/jaco_moveit_simple_controller_manager.launch" />
 	</launch>
