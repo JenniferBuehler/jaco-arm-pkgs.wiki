@@ -311,8 +311,7 @@ You may choose to use two available controllers:
 
 1. The official MoveItSimpleControllerManager [moveit_plugins/moveit_simple_controller_manager](http://wiki.ros.org/moveit_simple_controller_manager)
 2. The package [moveit_controller_multidof][moveit_controller_multidof] which you need to install
-    separately also supports the virtual joint and therefore mobile robots. The virtual joint movement will be sent on as a path
-    to be navigated by the robot.         
+    separately also supports the virtual joint and therefore mobile robots. The virtual joint movement will be sent on as a path to be navigated by the robot.         
 
 For both options, you will need to configure *.yaml* files with parameters for the
 controllers. They can be found in the *jaco_moveit/config*. The .yaml files are 
