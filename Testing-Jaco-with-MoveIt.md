@@ -6,9 +6,13 @@ Note that you need to have the MoveIt! packages installed as described in the [i
 If you would like to set up your own Robot with the Jaco hand, please follow
 the [instructions on this wiki page][SetupJacoMoveit].
 
-*Note:* If you haven't installed it already, you will need the MoveIt simple controller manager:
+*Note:* If you haven't installed it already, you will need the MoveIt simple controller manager and the moveit RViz visualization package:
 
-``sudo apt-get install ros-<distro>-simple-controller-manager``
+```
+sudo apt-get install \
+  ros-<distro>-moveit-simple-controller-manager \
+  ros-<distro>-moveit-ros-visualization
+```
 
 
 ### 1. Test the demo
