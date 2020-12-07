@@ -9,19 +9,13 @@ Follow the installation instructions given in the [joint-control-pkgs wiki][join
 Addionally to the dependencies installed with joint-control-pkgs, you will need the following packages:
 
 - [gazebo_ros_control][gazebo_ros_control]
-- *optional:* [MoveIt!](http://moveit.ros.org/). You will need MoveIt! **only for the tutorials**. It is not required to compile the packages.
+- *optional:* (only for the tutorials, not required to compile packages)
+    - [MoveIt!](http://moveit.ros.org/).
+
 
 On Ubuntu/debian, you may install the ROS packages using the package manager
 
 ``sudo apt-get install ros-<distro>-gazebo-ros-control ``
-
-*Note:* On ROS Jade, gazebo-ros-control is not available yet at this point in time,
-so will have to put it in your the catkin ws, **only for Jade**:
-```
-cd <catkin_ws>/src
-git clone https://github.com/ros-simulation/gazebo_ros_pkgs.git
-```
-You only need to keep the directory *gazebo_ros_control* in this repository.
 
 **[optional] Install common_sensors**
 
@@ -67,6 +61,31 @@ cd ..
 catkin_make
 ```
 
+**Noetic only: joint state publisher gui (only needed for tutorials)**
+
+If you are on Noetic/Ubuntu 20.04, you will have to install the joint state publisher gui
+
+```
+sudo apt install joint-state-publisher-gui
+````
+
+You will also need to do a manual adjustment of a launch file, to load the joint state publisher gui. In the following file:
+
+```
+rosed jaco_description jaco_gazebo.launch
+```
+
+Replace `joint_state_publisher` by `joint_state_publisher_gui`, as follows:
+
+```
+  <node if="$(arg load_joint_state_publisher)" name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui">
+    <param name="use_gui" value="true" />
+    <param name="rate" value="10" />
+    <remap from="joint_states" to="$(arg joint_state_publisher_topic)" />
+  </node>
+```
+
+For reasons of backwards compatibility, this fix will only be applied to the master branch once Noetic becomes the standard.
 [ros_control]: http://wiki.ros.org/ros_control
 [gazebo_ros_control]: http://wiki.ros.org/gazebo_ros_control
 [gazebo_ros]: http://wiki.ros.org/gazebo_ros
