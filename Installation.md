@@ -101,4 +101,4 @@ For reasons of backwards compatibility, this fix will only be applied to the mas
 [convenience-pkgs]: https://github.com/JenniferBuehler/convenience-pkgs
 [joint-control-pkgs]: https://github.com/JenniferBuehler/joint-control-pkgs
 [joint-control-pkgs-wiki]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki 
-[joint-control-pkgs-wiki-install]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/Install 
+[joint-control-pkgs-wiki-install]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/Install
