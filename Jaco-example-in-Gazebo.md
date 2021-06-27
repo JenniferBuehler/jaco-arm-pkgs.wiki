@@ -56,6 +56,8 @@ to control the individual joints if you specify the additional argument *load_jo
 
 ``roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch load_joint_state_publisher:=true``
 
+Note that on melodic and higher this will require the `joint_state_publisher_gui` installed, `sudo apt install ros-<distro>-joint-state-publisher-gui`.
+
 The robot will move from the "home" position into 0 angles position, because that is the 
 default in [joint_state_publisher][joint_state_publisher]. You can now use the GUI to change
 the angles.
