@@ -86,6 +86,7 @@ Replace `joint_state_publisher` by `joint_state_publisher_gui`, as follows:
 ```
 
 For reasons of backwards compatibility, this fix will only be applied to the master branch once Noetic becomes the standard.
+
 [ros_control]: http://wiki.ros.org/ros_control
 [gazebo_ros_control]: http://wiki.ros.org/gazebo_ros_control
 [gazebo_ros]: http://wiki.ros.org/gazebo_ros
