@@ -135,9 +135,6 @@ You can test the grasping ability in a hand-crafted grasp scenario. Try the diff
 
 (or set `load_grasp_fix:=false` to not use the grasp plugin)
 
-[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
-
-
 ### Step 2. Spawn the cube and move the arm
 
 The arm will move to the pre-defined state in two steps: First, it will move in pre-grasp state,
