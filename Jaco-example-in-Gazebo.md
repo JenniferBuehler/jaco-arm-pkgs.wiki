@@ -125,11 +125,66 @@ You may either send your own JointTrajectory, or use *RViz* to generate one, as 
 
 For more details about the trajectory execution, please also refer to the [wiki page for jaco_gazebo][jaco_gazebo_wiki].
 
+## Executing a hand-crafted grasp
+
+You can test the grasping ability in a hand-crafted grasp scenario. Try the difference with and without the [gazebo grasp plugin][gazebo-grasp-plugin].
+
+### Step 1. Start up Jaco arm
+
+``roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch load_grasp_fix:=true``
+
+(or set `load_grasp_fix:=false` to not use the grasp plugin)
+
+[[https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/images/JacoGazeboHome.png|JacoInGazebo]]
+
+
+### Step 2. Spawn the cube and move the arm
+
+The arm will move to the pre-defined state in two steps: First, it will move in pre-grasp state,
+then it will move to to the grasp state, but without doing the grasp yet. The two steps are
+required because there is no real motion planning, and not using the pre-grasp state would make it
+sweep the cube off the table.
+
+``roslaunch jaco_on_table spawn_and_reach_cube.launch``
+
+*Or do the spawning and moving separately:*
+```
+rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
+rosrun jaco_on_table set_arm_to_cube
+```
+
+[[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/JacoGazeboCubePreGrasp.png|CubeInRviz]]
+
+### Step 3. Grasp the cube
+
+Now, you can grasp the cube. If you are using the Gazebo grasp plugin, a message that the
+cube has been attached should be printed in the terminal where you launched Gazebo.
+
+``rosrun jaco_on_table grasp_cube``
+
+### Step 4. "Home" the arm
+
+Move the arm back to the home pose. It will lift the cube (at least when the grasp plugin is used):
+
+``rosrun jaco_on_table set_arm_to_cube --home --no-fingers``
+
+The last argument is required so the arm moves into the "Home" position but leaves the finger
+joints as they are now (to keep hold of the cube).
+
+### Step 5. Release the cube
+
+Now, you may release the cube again and observe how it falls down.
+
+``rosrun jaco_on_table grasp_cube --ungrasp``
+
+If you are using the Gazebo grasp plugin, a notice should be printed that the object was detached.
 
 ## Where to next?
 
 Learn how to execute a joint trajectory using MoveIt! with the *RViz* plugin in
 [this tutorial][jaco_moveit_tutorial].
+
+There are also a more advanced grasping tutorial in [grasp-execution-pkgs][simple-grasp-tutorial-exeuction-pkgs].
 
 
 ## Referenced wiki pages
@@ -167,3 +222,5 @@ Learn how to execute a joint trajectory using MoveIt! with the *RViz* plugin in
 [gazebo_joint_control_wiki]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/gazebo_joint_control
 [joint_trajectory_execution_wiki]: https://github.com/JenniferBuehler/joint-control-pkgs/wiki/joint_trajectory_execution
 [jaco_moveit_tutorial]: https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/Testing-Jaco-with-MoveIt
+[gazebo-grasp-plugin]: https://github.com/JenniferBuehler/gazebo-pkgs/wiki/The-Gazebo-grasp-fix-plugin
+[simple-grasp-tutorial-exeuction-pkgs]: https://github.com/JenniferBuehler/grasp-execution-pkgs/wiki/Grasping-with-Jaco-in-Gazebo
