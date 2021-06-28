@@ -152,9 +152,6 @@ sweep the cube off the table.
 rosrun gazebo_test_tools cube_spawner cube1 0.2 0 0.76 robot_base
 rosrun jaco_on_table set_arm_to_cube
 ```
-
-[[https://github.com/JenniferBuehler/jaco-arm-pkgs/wiki/images/JacoGazeboCubePreGrasp.png|CubeInRviz]]
-
 ### Step 3. Grasp the cube
 
 Now, you can grasp the cube. If you are using the Gazebo grasp plugin, a message that the
