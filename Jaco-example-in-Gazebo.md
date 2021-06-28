@@ -129,6 +129,10 @@ For more details about the trajectory execution, please also refer to the [wiki 
 
 You can test the grasping ability in a hand-crafted grasp scenario. Try the difference with and without the [gazebo grasp plugin][gazebo-grasp-plugin].
 
+A cube is spawned at a fixed predefined position. Then, the arm moves to a pre-defined state to grasp the cube.
+There is no motion planner, so there will be no smooth trajectory execution,
+and it will only work for the exact cube pose used in this tutorial. This is only intended as a demonstration and test.
+
 ### Step 1. Start up Jaco arm
 
 ``roslaunch jaco_on_table jaco_on_table_gazebo_controlled.launch load_grasp_fix:=true``
